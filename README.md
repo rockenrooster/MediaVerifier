@@ -1,14 +1,38 @@
-# MediaVerifier
+<p align="center">
+  <img src="docs/images/icon.png" width="96" alt="MediaVerifier">
+</p>
 
-MediaVerifier is a Windows app that checks photo, video and music libraries for damage, bit rot and
-fake quality, ranks what it finds, and helps fix it without ever changing a file in place.
-
-**Status: pre-release.** The app is built from the plans in [plans/](plans/README.md); the status board
-there shows what is done. There is no public download until the first signed release.
+<h1 align="center">MediaVerifier</h1>
 
 <p align="center">
-  <img src="docs/design/png/dashboard-dark.png" alt="Dashboard, dark theme" width="640">
+  <b>Find damaged, rotting and fake-quality files in your photo, video and music libraries.</b><br>
+  A Windows app that ranks what it finds and helps fix it, without ever changing a file in place.
 </p>
+
+<p align="center">
+  <a href="https://github.com/rockenrooster/MediaVerifier/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/rockenrooster/MediaVerifier?label=download&color=38bdf8"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0aa5c8">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3fb1a3"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/dashboard.png" width="860" alt="The Dashboard: library health, verification progress, problems by tier and media type, and recommended next steps">
+</p>
+
+**Status: early releases (0.1).** Every release is signed and the app updates itself. Version 1.0 waits for the last
+release checks (see the status board in [plans/](plans/README.md)).
+
+## Download
+
+Get **`MediaVerifier-Setup.exe`** from the [latest release](https://github.com/rockenrooster/MediaVerifier/releases/latest)
+and run it. It installs for your user only, without administrator rights. Prefer no installer? Download
+`MediaVerifier-portable.zip` and unzip it anywhere.
+
+Windows 10 or 11, x64, with the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0)
+(setup asks for it when it is missing).
+
+> Windows may say "Windows protected your PC" the first time, because the files are not signed with a paid
+> certificate. Click **More info**, then **Run anyway**.
 
 ## What it does
 
@@ -28,6 +52,25 @@ there shows what is done. There is no public download until the first signed rel
 - **Runs on a schedule** through Windows Task Scheduler with no background process, and tells you only
   about new problems: a Windows notification, the in-app bell, or a webhook.
 - **Stays light.** A custom-painted interface, full keyboard and Narrator support, a signed updater.
+
+<table>
+  <tr>
+    <td><img src="docs/images/issue-detail.png" alt="Issues: a FLAC file likely made from a lossy source, with its spectrum showing the 16.6 kHz cutoff"></td>
+    <td><img src="docs/images/library.png" alt="Library in the light theme: an album's files with their problems, formats and verification dates"></td>
+  </tr>
+  <tr>
+    <td align="center">Every finding explained, with its evidence</td>
+    <td align="center">Browse the library by folder</td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/images/schedule.png" alt="Schedule: nightly verification, a weekly check and a monthly deep scan, and the verification settings"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Scans on a schedule, even while the app is closed</td>
+  </tr>
+</table>
+
+The screenshots are rendered from demo data with `--render-screens`, so nothing in them describes a real library.
 
 ## First scan in three steps
 
